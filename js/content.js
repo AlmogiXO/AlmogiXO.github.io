@@ -9,7 +9,7 @@ window.SITE = {
      כל עוד url ריק, הכפתור מציג "ההורדה תיפתח בקרוב".
      כשיש קובץ: לשים כאן קישור (GitHub Releases, Google Drive...).
      לא לשים את הקובץ בין קבצי האתר, אלא ב-Releases של הפרויקט ב-GitHub */
-  download: { url: '', version: '3.0.0', size: '' },
+  download: { url: 'https://github.com/AlmogiXO/AlmogiXO.github.io/releases/latest/download/Almogs-Clicker-Setup.exe', version: '3.0.0', size: '75 MB' },
 
   /* ---------- יצירת קשר ----------
      מופיע בתחתית האתר. ריק = לא מוצג.
@@ -65,7 +65,7 @@ window.SITE = {
     { q: { he: 'השקיפות עובדת בכל מחשב?', en: 'Does the see-through glass work on every computer?' },
       a: { he: 'כדי לראות את שולחן העבודה דרך החלון צריך Windows 11 בגרסה 22H2 ומעלה. ב-Windows 10 התוכנה עובדת, בלי השקיפות.', en: 'Seeing your desktop through the window needs Windows 11, version 22H2 or later. On Windows 10 the app works without the see-through effect.' } },
     { q: { he: 'מה נשמר, ואיפה?', en: 'What is saved, and where?' },
-      a: { he: 'ההגדרות והסטטיסטיקות נשמרות רק אצלכם במחשב, בתיקיית המסמכים. התוכנה לא שולחת נתונים.', en: 'Settings and statistics stay on your computer, in the Documents folder. The app doesn’t send any data.' } },
+      a: { he: 'ההגדרות והסטטיסטיקות נשמרות רק אצלכם במחשב, בתיקיית המסמכים. התוכנה מתחברת לאינטרנט רק כדי לבדוק ב-GitHub אם יש גרסה חדשה ולהוריד אותה כשאתם מאשרים. את הבדיקה אפשר לכבות בהגדרות.', en: 'Settings and statistics stay on your computer, in the Documents folder. The app only goes online to ask GitHub whether there is a new version, and to download it when you agree. You can turn the check off in the settings.' } },
     { q: { he: 'התוכנה בעברית?', en: 'Which language is the app in?' },
       a: { he: 'כרגע הממשק באנגלית.', en: 'The interface is in English.' } }
   ],
