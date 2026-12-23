@@ -136,6 +136,15 @@ details[open] summary svg{rotate:180deg}
 details p{padding-bottom:22px;color:var(--soft);max-width:62ch}
 summary path,#boxX path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
+/* contact */
+[hidden]{display:none!important}
+.ct-tx p{margin-top:14px;color:var(--soft);max-width:36ch;text-wrap:pretty}
+.way{display:grid;grid-template-columns:minmax(0,1fr) auto 176px;align-items:center;gap:6px 24px;padding:14px 0;border-bottom:1px solid var(--line)}
+.way span{color:var(--soft)}
+.way b{font-weight:600;font-size:19px;font-variant-numeric:tabular-nums;user-select:all;-webkit-user-select:all}
+.way .btn{grid-column:3;white-space:nowrap;padding:0 16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
 /* download */
 .dl{margin:clamp(80px,10vw,144px) clamp(8px,1.2vw,18px) 0;border-radius:var(--r);background:var(--deep) url(../img/walls/silk.webp) center/cover;padding:clamp(14px,6vw,88px) clamp(12px,5vw,72px)}
 .dl-card{max-width:1080px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(32px,6vw,80px);padding:clamp(24px,4.6vw,60px);border-radius:var(--r);color:#fff;background:rgb(4 24 17/.74);-webkit-backdrop-filter:blur(30px) saturate(1.3);backdrop-filter:blur(30px) saturate(1.3);box-shadow:0 0 0 1px rgb(255 255 255/.2)}
@@ -150,7 +159,7 @@ ol{padding-inline-start:1.3em;margin-top:16px;display:grid;gap:12px;color:#dcebe
 .dl :focus-visible{outline-color:#fff}
 
 footer{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding-block:32px}
-#contact{display:flex;gap:20px;margin-inline-start:auto}
+footer>a:last-child{margin-inline-start:auto}
 
 /* image viewer */
 dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100dvh;background:var(--deep) center/cover;color:#fff;overflow:auto}
@@ -178,6 +187,9 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100d
  .tplay{grid-row:span 2;height:100%}
  .feat.big .win{width:190%;direction:ltr}.feat.big .frame{direction:ltr;aspect-ratio:4/3}
  #themeFrame{padding:20px 0 20px 20px;direction:ltr}#themeFrame .win{width:170%}
+ .way{grid-template-columns:minmax(0,1fr) auto}.way span{grid-column:1}.way b{grid-column:1;grid-row:2;justify-self:start}.way .btn{grid-column:2;grid-row:1/span 2}.way span:not(:has(+b)){grid-row:1/span 2}
  .swatches{gap:8px}.swatches button{flex:1;width:auto}
 }
+@media(max-width:420px){nav{gap:0}nav a{padding:10px 3px;font-size:14.5px}}
+@media(max-width:345px){nav a{padding:10px 1px;font-size:13px}.way{column-gap:12px}.way b{font-size:17px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

@@ -12,6 +12,7 @@
     you: { he: n => `${n} לחיצות בחמש שניות. עכשיו תנו לקליקר לנסות.`, en: n => `${n} clicks in five seconds. Now let the clicker try.` },
     app: { he: '125 לחיצות בחמש שניות, אחת בכל 40 אלפיות שנייה. את הקצב קובעים אתם.', en: '125 clicks in five seconds, one every 40 milliseconds. You choose the rate.' },
     play: { he: 'הפעלת הטריילר', en: 'Play the trailer' }, pause: { he: 'השהיית הטריילר', en: 'Pause the trailer' }, wall: { he: 'רקע ', en: 'Wallpaper ' },
+    openIt: { he: 'פתיחה בדיסקורד', en: 'Open in Discord' }, copy: { he: 'העתקה', en: 'Copy' }, copied: { he: 'הועתק', en: 'Copied' },
     zoom: { he: 'הגדלה: ', en: 'Enlarge: ' }
   };
 
@@ -26,7 +27,7 @@
     $$('[data-en-alt]').forEach(e => e.alt = l === 'en' ? e.dataset.enAlt : e.dataset.heAlt);
     $('#lang').textContent = l === 'he' ? 'English' : 'עברית'; $('#lang').lang = l === 'he' ? 'en' : 'he';
     try { localStorage.setItem('lang', l); } catch (e) {}
-    drawDownload(); drawFeats(); drawCats(); drawFaq(); say(); if (trailer) trailer.relabel();
+    drawDownload(); drawFeats(); drawCats(); drawFaq(); drawContact(); say(); if (trailer) trailer.relabel();
   }
   $('#lang').onclick = () => setLang(lang === 'he' ? 'en' : 'he');
 
@@ -43,7 +44,23 @@
     const first = ready ? $('.acts [data-download]') : $('#watch'); $$('.acts .btn').forEach(b => b.classList.toggle('main', b === first)); $('.acts').prepend(first);
     $('#ver').textContent = d.version; $('#size').textContent = d.size; $('#sizeRow').hidden = !d.size; $('#sizeRow').style.display = d.size ? '' : 'none';
   }
-  $('#contact').append(...S.contact.map(c => el('a', { href: c.url, textContent: c.label, target: '_blank', rel: 'noopener' })));
+
+  /* ---------- contact ---------- */
+  async function copyText(v) {
+    try { await navigator.clipboard.writeText(v); } catch (e) { const i = el('textarea', { value: v, readOnly: true }); i.style.cssText = 'position:fixed;opacity:0'; document.body.append(i); i.select(); document.execCommand('copy'); i.remove(); }
+  }
+  function drawContact() {
+    $('#contact').hidden = !S.contact.length; $$('[href="#contact"]').forEach(a => a.hidden = !S.contact.length);
+    $('#ways').replaceChildren(...S.contact.map(c => {
+      let b;
+      if (c.url) b = el('a', { className: 'btn main', href: c.url, target: '_blank', rel: 'noopener', textContent: t(W.openIt) });
+      else {
+        b = el('button', { className: 'btn', type: 'button', textContent: t(W.copy) }); b.setAttribute('aria-label', t(W.copy) + ': ' + t(c.label)); let timer;
+        b.onclick = async () => { await copyText(c.copy); b.focus(); b.textContent = t(W.copied); $('#ctSay').textContent = t(W.copied) + ': ' + c.copy; clearTimeout(timer); timer = setTimeout(() => b.textContent = t(W.copy), 2000); };
+      }
+      return el('div', { className: 'way' }, el('span', { textContent: t(c.label) }), c.copy ? el('b', { textContent: c.copy, dir: 'ltr' }) : null, b);
+    }), el('p', { id: 'ctSay', className: 'sr', role: 'status' }));
+  }
 
   /* ---------- dial drawing ---------- */
   const line = (a, r1, r2, w, col, op) => `<line x1="0" y1="${-r1}" x2="0" y2="${-r2}" transform="rotate(${a})" stroke="${col}" stroke-width="${w}" stroke-opacity="${op}" stroke-linecap="round"/>`;

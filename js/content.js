@@ -12,9 +12,13 @@ window.SITE = {
   download: { url: 'https://github.com/AlmogiXO/AlmogiXO.github.io/releases/latest/download/Almogs-Clicker-Setup.exe', version: '3.0.0', size: '75 MB' },
 
   /* ---------- יצירת קשר ----------
-     מופיע בתחתית האתר. ריק = לא מוצג.
-     דוגמה: { label: 'Discord', url: 'https://discord.gg/xxxx' } */
-  contact: [],
+     כל שורה היא דרך אחת. url = כפתור שפותח קישור. copy = טקסט עם כפתור העתקה.
+     רשימה ריקה [] = האזור לא מוצג. */
+  contact: [
+    { label: { he: 'פרופיל בדיסקורד', en: 'Discord profile' }, url: 'https://discord.com/users/557553920927596544' },
+    { label: { he: 'שם משתמש', en: 'Username' }, copy: 'qzu.' },
+    { label: { he: 'מזהה משתמש', en: 'User ID' }, copy: '557553920927596544' }
+  ],
 
   /* ---------- תמונות הרקע ----------
      מופיעות מאחורי חלון התוכנה, בטריילר ובכל המסגרות בדף.
