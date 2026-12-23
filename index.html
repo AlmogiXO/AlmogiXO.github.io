@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Almog's Clicker</title>
+<meta name="claude:search" content="Bilingual Hebrew and English landing page for Almog's Clicker, a Windows auto clicker, plus a portfolio with categories. Opens with an animated trailer: a cursor picks the Liquid Glass theme and drags the glass window over changing wallpapers. Also a theme and wallpaper switcher, a clicking speed test, screenshots, questions and download.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="אוטוקליקר ל-Windows עם חלון זכוכית, פרופילים, סטטיסטיקות ו-54 ערכות צבע.">
+<meta name="theme-color" content="#f1f5f2">
+<!-- תצוגה בשיתוף (דיסקורד, וואטסאפ). אם הכתובת של האתר משתנה, לעדכן אותה בשתי השורות og:url ו-og:image -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Almog's Clicker">
+<meta property="og:description" content="אוטוקליקר ל-Windows עם חלון זכוכית, פרופילים, סטטיסטיקות ו-54 ערכות צבע.">
+<meta property="og:url" content="https://almogixo.github.io/">
+<meta property="og:image" content="https://almogixo.github.io/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body id="top">
+
+<header class="bar">
+  <a class="brand" href="#top"><img src="img/icon.svg" alt="" width="32" height="32"><span>Almog</span></a>
+  <nav>
+    <a href="#features" data-en="Features">יכולות</a>
+    <a href="#themes" data-en="Themes">ערכות</a>
+    <a href="#works" data-en="Works">עבודות</a>
+    <a href="#download" data-en="Download">הורדה</a>
+  </nav>
+  <button id="lang" class="lang" type="button" lang="en">English</button>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-tx">
+    <h1 lang="en" dir="ltr">Almog’s Clicker</h1>
+    <p data-en="An auto clicker for Windows, made of glass. Set the rate, press one key, and it does the clicking for you.">אוטוקליקר ל-Windows שעשוי מזכוכית. קובעים קצב, לוחצים על מקש אחד, והוא לוחץ במקומכם.</p>
+    <div class="acts">
+      <button class="btn main" id="watch" type="button" data-en="Watch the trailer">לצפייה בטריילר</button>
+      <a class="btn" data-download href="#download"></a>
+    </div>
+  </div>
+
+  <div class="trailer" id="trailer">
+    <div class="monitor">
+      <div class="screen" dir="ltr" role="img" aria-label="הדגמה: סמן העכבר בוחר את הערכה Liquid Glass, החלון הופך לזכוכית שקופה, והרקעים מתחלפים מאחוריו" data-en-label="Demo: the cursor picks the Liquid Glass theme, the window turns into clear glass, and the wallpapers change behind it">
+        <div class="cam">
+          <div class="walls"></div>
+          <div class="twin"><canvas></canvas></div>
+          <div class="task"><i></i><i class="on"><img src="img/icon.svg" alt=""></i><i></i><i></i><b class="clock"></b></div>
+          <span class="rip"></span>
+          <svg class="cur" viewBox="0 0 24 24"><path d="M4 1.5v18.2l4.5-4.2 2.9 6.7 3.3-1.4-2.9-6.6h6.3z" fill="#fff" stroke="#0a0a0a" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="tbar">
+      <button class="tplay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pp" d="M8 5v14M16 5v14"/><path class="pl" d="M8 5l11 7-11 7z"/></svg></button>
+      <button class="chap" type="button"><span data-en="Find a theme">מחפשים ערכה</span></button>
+      <button class="chap" type="button"><span data-en="It turns to glass">החלון הופך לזכוכית</span></button>
+      <button class="chap" type="button"><span data-en="Any wallpaper behind it">כל רקע נראה דרכו</span></button>
+      <button class="chap" type="button"><span data-en="Press START">לוחצים START</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="features">
+  <div class="head">
+    <h2 data-en="Everything around the click">כל מה שמסביב ללחיצה</h2>
+    <p data-en="Profiles, statistics and full control over how it looks. The numbers in the screenshots are sample data.">פרופילים, סטטיסטיקות ושליטה מלאה במראה. המספרים בצילומים הם נתונים לדוגמה.</p>
+  </div>
+  <div class="feats" id="feats"></div>
+</section>
+
+<section class="wrap" id="test">
+  <div class="test">
+    <div class="test-tx">
+      <h2 data-en="How fast can you click?">כמה מהר אתם לוחצים?</h2>
+      <p data-en="Click the dial as fast as you can. The hand goes round once in five seconds, and every click leaves a mark where it landed.">לחצו על החוגה הכי מהר שאפשר. המחוג משלים סיבוב אחד בחמש שניות, וכל לחיצה משאירה סימן במקום שבו היא נפלה.</p>
+      <div class="score">
+        <div class="row"><span data-en="You">אתם</span><b id="youN">–</b><i><u id="youB"></u></i></div>
+        <div class="row"><span data-en="The clicker">הקליקר</span><b id="appN">–</b><i><u id="appB"></u></i></div>
+        <small data-en="Clicks per second">לחיצות בשנייה</small>
+      </div>
+      <p class="say" id="say" role="status"></p>
+      <button class="btn" id="auto" type="button" data-en="Let the clicker do it">תנו לקליקר ללחוץ</button>
+    </div>
+    <button class="dial" id="dial" type="button" aria-label="חוגת הלחיצות" data-en-label="Clicking dial"><svg id="dialSvg" viewBox="-200 -200 400 400" aria-hidden="true"></svg></button>
+  </div>
+</section>
+
+<section class="wrap" id="themes">
+  <div class="head">
+    <h2 data-en="One app, 54 looks">תוכנה אחת, 54 מראות</h2>
+    <p data-en="Try seven of them here. The app also has an editor, where you build your own and share it as a file.">שבע מהן אפשר לנסות כאן. בתוכנה יש גם עורך שבו בונים ערכה משלכם ומשתפים אותה כקובץ.</p>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="ערכות צבע" data-en-label="Themes"></div>
+  <div class="frame tall" id="themeFrame"><div class="win"><img id="themeImg" src="img/clicker/t-liquid-glass.webp" width="1600" height="1002" alt=""></div></div>
+  <div class="swatches" id="swatches" role="group" aria-label="רקעים" data-en-label="Wallpapers"></div>
+</section>
+
+<section class="wrap" id="works">
+  <div class="head">
+    <h2 data-en="My work">העבודות שלי</h2>
+    <div class="chips" id="cats" role="group" aria-label="קטגוריות" data-en-label="Categories"></div>
+  </div>
+  <div id="items"></div>
+</section>
+
+<section class="wrap faq" id="faq">
+  <h2 data-en="Questions">שאלות נפוצות</h2>
+  <div id="faqs"></div>
+</section>
+
+<section class="dl" id="download">
+  <div class="dl-card">
+    <div>
+      <h2 data-en="Download for Windows">הורדה ל-Windows</h2>
+      <a class="btn big" data-download href="#download"></a>
+      <dl>
+        <div><dt data-en="Version">גרסה</dt><dd id="ver"></dd></div>
+        <div id="sizeRow"><dt data-en="Size">גודל</dt><dd id="size"></dd></div>
+        <div><dt data-en="Operating system">מערכת הפעלה</dt><dd dir="ltr">Windows 10, 11</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h3 data-en="Installing it">איך מתקינים</h3>
+      <ol>
+        <li data-en="Open the file you downloaded.">פותחים את הקובץ שירד.</li>
+        <li data-en="Windows may show a blue “Windows protected your PC” screen, because the app has no paid signing certificate. Choose “More info”, then “Run anyway”.">ייתכן ש-Windows יציג מסך כחול, "Windows protected your PC", כי לתוכנה אין תעודת חתימה בתשלום. בוחרים More info ואז Run anyway.</li>
+        <li data-en="Pick a folder and press Install. A shortcut appears on the desktop.">בוחרים תיקייה ולוחצים Install. קיצור דרך יופיע על שולחן העבודה.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap"><a class="brand" href="#top"><img src="img/icon.svg" alt="" width="32" height="32"><span>Almog</span></a><div id="contact"></div><a href="#top" data-en="Back to top">חזרה למעלה</a></footer>
+
+<dialog id="box"><form method="dialog"><button id="boxX" aria-label="סגירה" data-en-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form><div id="boxIn"></div></dialog>
+
+<script src="js/content.js"></script>
+<script src="js/trailer.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
