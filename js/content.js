@@ -42,6 +42,7 @@ window.SITE = {
     { name: 'Liquid Glass',    img: 'img/clicker/t-liquid-glass.webp',    wall: 'dunes' },
     { name: 'Black Pearl',     img: 'img/clicker/t-black-pearl.webp',     wall: 'silk' },
     { name: 'Almog Red',       img: 'img/clicker/t-almog-red.webp',       wall: 'spheres' },
+    { name: 'ronooosh pink',   img: 'img/clicker/t-ronooosh-pink.webp',   wall: 'dunes' },
     { name: 'Cyberpunk',       img: 'img/clicker/t-cyberpunk.webp',       wall: 'city' },
     { name: 'Aurora Borealis', img: 'img/clicker/t-aurora-borealis.webp', wall: 'silk' },
     { name: 'Obsidian Gold',   img: 'img/clicker/t-obsidian-gold.webp',   wall: 'dunes' },
