@@ -45,6 +45,9 @@
     $('#ver').textContent = d.version; $('#size').textContent = d.size; $('#sizeRow').hidden = !d.size; $('#sizeRow').style.display = d.size ? '' : 'none';
   }
 
+  /* ---------- personal link in the header ---------- */
+  if (S.profile && S.profile.url) Object.assign($('#profile'), { href: S.profile.url, textContent: S.profile.label, hidden: false });
+
   /* ---------- contact ---------- */
   async function copyText(v) {
     try { await navigator.clipboard.writeText(v); } catch (e) { const i = el('textarea', { value: v, readOnly: true }); i.style.cssText = 'position:fixed;opacity:0'; document.body.append(i); i.select(); document.execCommand('copy'); i.remove(); }

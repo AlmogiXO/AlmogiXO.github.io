@@ -11,6 +11,10 @@ window.SITE = {
      לא לשים את הקובץ בין קבצי האתר, אלא ב-Releases של הפרויקט ב-GitHub */
   download: { url: 'https://github.com/AlmogiXO/AlmogiXO.github.io/releases/latest/download/Almogs-Clicker-Setup.exe', version: '3.0.0', size: '75 MB' },
 
+  /* ---------- קישור אישי בתפריט העליון ----------
+     url ריק = לא מוצג. */
+  profile: { label: 'guns.lol', url: 'https://guns.lol/-7' },
+
   /* ---------- יצירת קשר ----------
      כל שורה היא דרך אחת. url = כפתור שפותח קישור. copy = טקסט עם כפתור העתקה.
      רשימה ריקה [] = האזור לא מוצג. */
