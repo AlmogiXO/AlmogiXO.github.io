@@ -1,3 +1,12 @@
+/* IBM Plex Sans Hebrew, served from this site (license in fonts/LICENSE.txt) */
+@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:400;font-display:swap;src:url(../fonts/plex-hebrew-400.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:400;font-display:swap;src:url(../fonts/plex-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:500;font-display:swap;src:url(../fonts/plex-hebrew-500.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:500;font-display:swap;src:url(../fonts/plex-latin-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:600;font-display:swap;src:url(../fonts/plex-hebrew-600.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:600;font-display:swap;src:url(../fonts/plex-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:700;font-display:swap;src:url(../fonts/plex-hebrew-700.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:700;font-display:swap;src:url(../fonts/plex-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* Quiet page, loud wallpapers: colour comes from the images behind the glass. */
 :root{color-scheme:light;--bg:#f1f5f2;--card:#fff;--ink:#0a1f17;--soft:#4b6158;--line:#d5dfd9;--em:#0a7a55;--sun:#facc15;--deep:#061c15;--ease:cubic-bezier(.22,1,.36,1);
 --r:clamp(18px,2vw,28px);--f:'IBM Plex Sans Hebrew','Segoe UI',Arial,sans-serif}
@@ -195,3 +204,4 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100d
 @media(max-width:420px){nav{gap:0}nav a{padding:10px 3px;font-size:14.5px}}
 @media(max-width:345px){.bar{column-gap:6px}.ext{padding-inline:6px}.lang{padding:0 12px}nav a{padding:10px 1px;font-size:13px}.way{column-gap:12px}.way b{font-size:17px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+#cnt{font-variant-numeric:tabular-nums}

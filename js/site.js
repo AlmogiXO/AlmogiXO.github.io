@@ -73,7 +73,7 @@
     <circle r="146" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="28"/><g id="marks"></g>
     <g id="hand"><path d="M0-118V-176" stroke="#facc15" stroke-width="5" stroke-linecap="round"/></g>
     <g class="knob"><circle r="108" cy="6" fill="#000" opacity=".35"/><circle r="106" fill="url(#k)"/><circle r="104.5" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><ellipse cy="-54" rx="76" ry="44" fill="url(#g)"/>
-    <text id="cnt" y="20" text-anchor="middle" font-size="62" font-weight="700" fill="#08241b" style="font-variant-numeric:tabular-nums">0</text></g>`;
+    <text id="cnt" y="20" text-anchor="middle" font-size="62" font-weight="700" fill="#08241b">0</text></g>`;
 
   /* ---------- click test: one turn = five seconds ---------- */
   const TURN = 5000, RATE = 25, TOP = 25, dial = $('#dial'), marks = $('#marks'), hand = $('#hand'), cnt = $('#cnt'), auto = $('#auto');

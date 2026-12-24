@@ -2,6 +2,8 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<!-- אבטחה: הדפדפן טוען קוד, עיצוב, תמונות וגופנים רק מהאתר עצמו -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Almog's Clicker</title>
 <meta name="claude:search" content="Bilingual Hebrew and English landing page for Almog's Clicker, a Windows auto clicker, plus a portfolio with categories. Opens with an animated trailer: a cursor picks the Liquid Glass theme and drags the glass window over changing wallpapers. Also a theme and wallpaper switcher, a clicking speed test, screenshots, questions and download.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -17,9 +19,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap">
+<link rel="preload" href="fonts/plex-hebrew-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-latin-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body id="top">

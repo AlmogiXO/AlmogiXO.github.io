@@ -9,7 +9,7 @@ window.SITE = {
      כל עוד url ריק, הכפתור מציג "ההורדה תיפתח בקרוב".
      כשיש קובץ: לשים כאן קישור (GitHub Releases, Google Drive...).
      לא לשים את הקובץ בין קבצי האתר, אלא ב-Releases של הפרויקט ב-GitHub */
-  download: { url: 'https://github.com/AlmogiXO/AlmogiXO.github.io/releases/latest/download/Almogs-Clicker-Setup.exe', version: '3.0.0', size: '75 MB' },
+  download: { url: 'https://github.com/AlmogiXO/AlmogiXO.github.io/releases/latest/download/Almogs-Clicker-Setup.exe', version: '3.0.1', size: '102 MB' },
 
   /* ---------- קישור אישי בתפריט העליון ----------
      url ריק = לא מוצג. */
