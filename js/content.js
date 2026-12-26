@@ -5,7 +5,9 @@
    ============================================================ */
 window.SITE = {
 
-  /* ---------- הורדה ----------
+  /* ---------- הקליקר: מכאן ועד "שאלות נפוצות" הכול שייך לדף clicker ----------
+
+     ---------- הורדה ----------
      כל עוד url ריק, הכפתור מציג "ההורדה תיפתח בקרוב".
      כשיש קובץ: לשים כאן קישור (GitHub Releases, Google Drive...).
      לא לשים את הקובץ בין קבצי האתר, אלא ב-Releases של הפרויקט ב-GitHub */
@@ -23,6 +25,8 @@ window.SITE = {
     { label: { he: 'שם משתמש', en: 'Username' }, copy: 'qzu.' },
     { label: { he: 'מזהה משתמש', en: 'User ID' }, copy: '557553920927596544' }
   ],
+
+  contactText: { he: 'לשאלות, לרעיונות ולדיווח על באגים, אני בדיסקורד.', en: 'For questions, ideas and bug reports, I’m on Discord.' },
 
   /* ---------- תמונות הרקע ----------
      מופיעות מאחורי חלון התוכנה, בטריילר ובכל המסגרות בדף.
@@ -79,24 +83,43 @@ window.SITE = {
       a: { he: 'כרגע הממשק באנגלית.', en: 'The interface is in English.' } }
   ],
 
-  /* ---------- העבודות, לפי קטגוריות ----------
-     קטגוריה עם items ריק מוצגת כ"בקרוב". ברגע שמוסיפים לה עבודה, היא נפתחת לבד.
+  /* ---------- הקטגוריות והעבודות ----------
+     כל קטגוריה היא דלת בדף הבית, שורה בתפריט ותת-אתר משלה (התיקייה page).
+     הסדר כאן הוא הסדר באתר. הסבר ודוגמאות: "איך מעדכנים את האתר.md"
 
-     דוגמה לעבודה (להעתיק לתוך items: [ ] ):
-       { title: { he: 'שם העבודה', en: 'Work name' },
-         text:  { he: 'משפט או שניים.', en: 'A sentence or two.' },
-         images: ['img/fivem/work-1.webp', 'img/fivem/work-2.webp'],
-         link: '' },
-     אפשר להוסיף wall: 'silk' כדי שהתמונה תשב בתוך מסגרת עם רקע (מתאים לצילומי מסך).
-  */
+     עבודה:
+       title, text   שם ותיאור
+       facts         שורות קצרות של פרטים (לא חובה)
+       images        תמונות. הראשונה גדולה, השאר מתחתיה. לחיצה מגדילה.
+       wall          רק לצילומי מסך: הרקע שמאחורי החלון (שם מתוך walls למעלה)
+       links         כפתורים (לא חובה)
+       page          דף משלה, אם יש. אחרת הרשימה בדף הבית מובילה לדף הקטגוריה
+       film          true = הטריילר של הקליקר במקום תמונה
+       התמונות יכולות להיות שונות לכל שפה: { he: '...', en: '...' } */
   works: [
-    { id: 'software', name: { he: 'תוכנות', en: 'Software' }, items: [
-      { title: { he: "Almog's Clicker", en: "Almog's Clicker" },
-        text: { he: 'אוטוקליקר ל-Windows עם פרופילים, סטטיסטיקות ו-54 ערכות צבע.', en: 'An auto clicker for Windows with profiles, statistics and 54 colour themes.' },
-        images: ['img/clicker/t-ocean.webp', 'img/clicker/engine.webp', 'img/clicker/stats.webp', 'img/clicker/ach.webp', 'img/clicker/studio.webp', 'img/clicker/overlay.webp'], wall: 'ribbons',
-        link: '#top' }
-    ] },
-    { id: 'fivem', name: { he: 'FiveM', en: 'FiveM' }, soon: { he: 'רכבים, סקריפטים וממשקים לשרת', en: 'Vehicles, scripts and server interfaces' }, items: [] },
-    { id: 'models', name: { he: 'מודלים בתלת־ממד', en: '3D models' }, soon: { he: 'מודלים שנבנו ב-Blender', en: 'Models built in Blender' }, items: [] }
+    { id: 'software', page: 'software/', name: { he: 'תוכנות', en: 'Software' },
+      door: { he: 'Almog’s Clicker, אוטוקליקר ל-Windows שעשוי מזכוכית.', en: 'Almog’s Clicker, a Windows auto clicker made of glass.' },
+      items: [
+        { title: 'Almog’s Clicker', wide: true, film: true, page: 'clicker/',
+          text: { he: 'אוטוקליקר ל-Windows. קובעים קצב, לוחצים על מקש אחד, והוא לוחץ במקומכם.', en: 'An auto clicker for Windows. Set the rate, press one key, and it does the clicking for you.' },
+          facts: [
+            { he: '54 ערכות צבע ועורך ערכות', en: '54 themes and a theme editor' },
+            { he: 'פרופילים, סטטיסטיקות ו-97 הישגים', en: 'Profiles, statistics and 97 achievements' },
+            { he: 'Windows 10 ו-11, חינם', en: 'Windows 10 and 11, free' }
+          ],
+          images: ['img/clicker/t-liquid-glass.webp'], wall: 'dunes',
+          links: [{ label: { he: 'לדף של הקליקר', en: 'Open the clicker page' }, url: 'clicker/' }, { label: { he: 'הורדה', en: 'Download' }, url: 'clicker/#download' }] }
+      ] },
+
+    { id: 'models', page: 'models/', name: { he: 'תלת־ממד', en: '3D design' }, title: { he: 'עיצוב תלת־ממד', en: '3D design' }, open: true,
+      door: { he: 'רכבים שהתאמתי לעולם של GTA, ב-Blender.', en: 'Cars I adapted to the world of GTA, in Blender.' },
+      items: [
+        { title: 'Weeny Issi RS',
+          text: { he: 'רכב קטן ועצבני בגרסת GTA: סמלים, כיתובים, צמיגים וחלקי מרכב שעוצבו מחדש.', en: 'A small, angry car in a GTA version: redesigned badges, lettering, tyres and body parts.' },
+          images: ['img/models/mini-hero.webp', 'img/models/mini-side.webp', 'img/models/mini-rear.webp', 'img/models/mini-open-front.webp', 'img/models/mini-nose.webp', 'img/models/mini-wheel.webp', 'img/models/mini-open-rear.webp'] },
+        { title: 'Karin Landstalker XL',
+          text: { he: 'רכב שטח גדול עם חזית, פנסים וסמלים חדשים. הדלתות, מכסה המנוע ותא המטען נפתחים.', en: 'A big off-roader with a new front, new lamps and new badges. The doors, bonnet and boot all open.' },
+          images: ['img/models/karin-front.webp', 'img/models/karin-side.webp', 'img/models/karin-rear.webp', 'img/models/karin-open-front.webp', 'img/models/karin-arch.webp', 'img/models/karin-open-rear.webp'] }
+      ] }
   ]
 };

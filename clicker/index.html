@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-base="../" data-page="software" data-en-title="Almog’s Clicker">
+<head>
+<meta charset="utf-8">
+<!-- אבטחה: הדפדפן טוען קוד, עיצוב, תמונות וגופנים רק מהאתר עצמו -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Almog’s Clicker</title>
+<meta name="claude:search" content="Bilingual Hebrew and English landing page for Almog's Clicker, a Windows auto clicker. Opens with an animated trailer: a cursor picks the Liquid Glass theme and drags the glass window over changing wallpapers. Also a theme and wallpaper switcher, a clicking speed test, screenshots, questions and download.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="אוטוקליקר ל-Windows עם חלון זכוכית, פרופילים, סטטיסטיקות ו-54 ערכות צבע.">
+<meta name="theme-color" content="#f1f5f2">
+<!-- תצוגה בשיתוף (דיסקורד, וואטסאפ). אם הכתובת של האתר משתנה, לעדכן אותה בשתי השורות og:url ו-og:image -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Almog’s Clicker">
+<meta property="og:description" content="אוטוקליקר ל-Windows עם חלון זכוכית, פרופילים, סטטיסטיקות ו-54 ערכות צבע.">
+<meta property="og:url" content="https://almogixo.github.io/clicker/">
+<meta property="og:image" content="https://almogixo.github.io/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/plex-hebrew-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/plex-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body id="top" class="look-clicker">
+
+<header class="bar" id="bar"></header>
+
+<main>
+<section class="hero">
+  <nav class="local" aria-label="בדף הזה" data-en-label="On this page">
+    <a href="#features" data-en="Features">יכולות</a>
+    <a href="#test" data-en="Click test">מבחן לחיצה</a>
+    <a href="#themes" data-en="Themes">ערכות</a>
+    <a href="#faq" data-en="Questions">שאלות</a>
+    <a href="#download" data-en="Download">הורדה</a>
+  </nav>
+  <div class="hero-tx">
+    <h1 lang="en" dir="ltr">Almog’s Clicker</h1>
+    <p data-en="An auto clicker for Windows, made of glass. Set the rate, press one key, and it does the clicking for you.">אוטוקליקר ל-Windows שעשוי מזכוכית. קובעים קצב, לוחצים על מקש אחד, והוא לוחץ במקומכם.</p>
+    <div class="acts">
+      <button class="btn main" id="watch" type="button" data-en="Watch the trailer">לצפייה בטריילר</button>
+      <a class="btn" data-download href="#download"></a>
+    </div>
+  </div>
+
+  <div class="trailer" id="trailer"></div>
+</section>
+
+<section class="wrap" id="features">
+  <div class="head">
+    <h2 data-en="Everything around the click">כל מה שמסביב ללחיצה</h2>
+    <p data-en="Profiles, statistics and full control over how it looks. The numbers in the screenshots are sample data.">פרופילים, סטטיסטיקות ושליטה מלאה במראה. המספרים בצילומים הם נתונים לדוגמה.</p>
+  </div>
+  <div class="feats" id="feats"></div>
+</section>
+
+<section class="wrap" id="test">
+  <div class="test">
+    <div class="test-tx">
+      <h2 data-en="How fast can you click?">כמה מהר אתם לוחצים?</h2>
+      <p data-en="Click the dial as fast as you can. The hand goes round once in five seconds, and every click leaves a mark where it landed.">לחצו על החוגה הכי מהר שאפשר. המחוג משלים סיבוב אחד בחמש שניות, וכל לחיצה משאירה סימן במקום שבו היא נפלה.</p>
+      <div class="score">
+        <div class="row"><span data-en="You">אתם</span><b id="youN">–</b><i><u id="youB"></u></i></div>
+        <div class="row"><span data-en="The clicker">הקליקר</span><b id="appN">–</b><i><u id="appB"></u></i></div>
+        <small data-en="Clicks per second">לחיצות בשנייה</small>
+      </div>
+      <p class="say" id="say" role="status"></p>
+      <button class="btn" id="auto" type="button" data-en="Let the clicker do it">תנו לקליקר ללחוץ</button>
+    </div>
+    <button class="dial" id="dial" type="button" aria-label="חוגת הלחיצות" data-en-label="Clicking dial"><svg id="dialSvg" viewBox="-200 -200 400 400" aria-hidden="true"></svg></button>
+  </div>
+</section>
+
+<section class="wrap" id="themes">
+  <div class="head">
+    <h2 data-en="One app, 54 looks">תוכנה אחת, 54 מראות</h2>
+    <p data-en="Try eight of them here. The app also has an editor, where you build your own and share it as a file.">שמונה מהן אפשר לנסות כאן. בתוכנה יש גם עורך שבו בונים ערכה משלכם ומשתפים אותה כקובץ.</p>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="ערכות צבע" data-en-label="Themes"></div>
+  <div class="frame tall" id="themeFrame"><div class="win"><img id="themeImg" src="../img/clicker/t-liquid-glass.webp" width="1600" height="1002" alt=""></div></div>
+  <div class="swatches" id="swatches" role="group" aria-label="רקעים" data-en-label="Wallpapers"></div>
+</section>
+
+<section class="wrap faq" id="faq">
+  <h2 data-en="Questions">שאלות נפוצות</h2>
+  <div id="faqs"></div>
+</section>
+
+<section class="wrap faq" id="contact"></section>
+
+<section class="dl" id="download">
+  <div class="dl-card">
+    <div>
+      <h2 data-en="Download for Windows">הורדה ל-Windows</h2>
+      <a class="btn big" data-download href="#download"></a>
+      <dl>
+        <div><dt data-en="Version">גרסה</dt><dd id="ver"></dd></div>
+        <div id="sizeRow"><dt data-en="Size">גודל</dt><dd id="size" dir="ltr"></dd></div>
+        <div><dt data-en="Operating system">מערכת הפעלה</dt><dd dir="ltr">Windows 10, 11</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h3 data-en="Installing it">איך מתקינים</h3>
+      <ol>
+        <li data-en="Open the file you downloaded.">פותחים את הקובץ שירד.</li>
+        <li data-en="Windows may show a blue “Windows protected your PC” screen, because the app has no paid signing certificate. Choose “More info”, then “Run anyway”.">ייתכן ש-Windows יציג מסך כחול, "Windows protected your PC", כי לתוכנה אין תעודת חתימה בתשלום. בוחרים More info ואז Run anyway.</li>
+        <li data-en="Pick a folder and press Install. A shortcut appears on the desktop.">בוחרים תיקייה ולוחצים Install. קיצור דרך יופיע על שולחן העבודה.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap" id="foot"></footer>
+
+<script src="../js/content.js"></script>
+<script src="../js/common.js"></script>
+<script src="../js/trailer.js"></script>
+<script src="../js/clicker.js"></script>
+</body>
+</html>

@@ -77,10 +77,36 @@ window.makeTrailer = function (root, opts) {
   btn.onclick = () => set(!playing);
   chapters.forEach((c, n) => c.onclick = () => { t = CH[n] + .01; show(t); set(true); });
   new ResizeObserver(() => { measure(); show(t); }).observe(screen);
-  new IntersectionObserver(e => { const was = seen; seen = e[0].isIntersecting; if (seen && !was) kick(); }, { threshold: .15 }).observe(screen);
+  new IntersectionObserver(e => { const was = seen; seen = e[e.length - 1].isIntersecting; /* the last report is the current one */ if (seen && !was) kick(); }, { threshold: .15 }).observe(screen);
   const names = ['a1', 'a2', 'a3', 'a4', 'a5', 'g1', 'g2', 'g3', 'run'], calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   measure();
   load('a1', opts.dir + 'a1.webp').then(() => { drawn = ''; show(t); return Promise.all(names.slice(1).map(n => load(n, opts.dir + n + '.webp'))); }).then(() => { ready = true; if (calm) t = 12.6; drawn = ''; show(t); kick(); });
   set(!calm);
   return { play() { t = 0; show(0); set(true); }, relabel() { set(playing); }, seek(v) { t = v; set(false); show(t); } };
+};
+
+/* Fills an empty <div class="trailer"> with the monitor, the buttons and the trailer itself. Used by the clicker page and the software page. */
+window.trailerIn = function (root) {
+  const { S, t, el, wall, base, onLang } = window.UI;
+  const W = {
+    play: { he: 'הפעלת הטריילר', en: 'Play the trailer' }, pause: { he: 'השהיית הטריילר', en: 'Pause the trailer' },
+    about: { he: 'הדגמה: סמן העכבר בוחר את הערכה Liquid Glass, החלון הופך לזכוכית שקופה, והרקעים מתחלפים מאחוריו', en: 'Demo: the cursor picks the Liquid Glass theme, the window turns into clear glass, and the wallpapers change behind it' },
+    chapters: [{ he: 'מחפשים ערכה', en: 'Find a theme' }, { he: 'החלון הופך לזכוכית', en: 'It turns to glass' }, { he: 'כל רקע נראה דרכו', en: 'Any wallpaper behind it' }, { he: 'לוחצים START', en: 'Press START' }]
+  };
+  root.innerHTML = `<div class="monitor"><div class="screen" dir="ltr" role="img"><div class="cam">
+      <div class="walls"></div><div class="twin"><canvas></canvas></div>
+      <div class="task"><i></i><i class="on"><img src="${base}img/icon.svg" alt=""></i><i></i><i></i><b class="clock"></b></div>
+      <span class="rip"></span><svg class="cur" viewBox="0 0 24 24"><path d="M4 1.5v18.2l4.5-4.2 2.9 6.7 3.3-1.4-2.9-6.6h6.3z" fill="#fff" stroke="#0a0a0a" stroke-width="1.3" stroke-linejoin="round"/></svg>
+    </div></div></div>
+    <div class="tbar"><button class="tplay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pp" d="M8 5v14M16 5v14"/><path class="pl" d="M8 5l11 7-11 7z"/></svg></button></div>`;
+  const names = W.chapters.map(() => el('span', {}));
+  root.querySelector('.tbar').append(...names.map(n => el('button', { type: 'button', className: 'chap' }, n)));
+  const api = makeTrailer(root, {
+    dir: base + 'img/trailer/', walls: S.trailer.map(wall), label: on => t(on ? W.pause : W.play),
+    map: {"navThemes": [0.0194, 0.4127, 0.1581, 0.0549], "navDash": [0.0194, 0.1283, 0.1581, 0.0549], "search": [0.2031, 0.3416, 0.2344, 0.0449], "apply": [0.2147, 0.8425, 0.0433, 0.0374], "start": [0.2397, 0.2259, 0.1156, 0.1845], "box": [312, 7, 860, 625], "step": 0.566}   // where the buttons sit in the captures
+  });
+  const face = root.querySelector('.clock'), clock = () => { const d = new Date(); face.textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); }; clock(); setInterval(clock, 20000);
+  onLang(() => { names.forEach((n, i) => n.textContent = t(W.chapters[i])); root.querySelector('.screen').setAttribute('aria-label', t(W.about)); api.relabel(); });
+  root.api = api;
+  return api;
 };
