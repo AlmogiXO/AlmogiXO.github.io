@@ -28,6 +28,13 @@ window.SITE = {
 
   contactText: { he: 'לשאלות, לרעיונות ולדיווח על באגים, אני בדיסקורד.', en: 'For questions, ideas and bug reports, I’m on Discord.' },
 
+  /* ---------- קצת עליי (בדף הבית) ----------
+     כל שורה היא פסקה. למחוק את הרשימה = האזור לא מוצג. */
+  about: [
+    { he: 'היי, אני אלמוג. ביום-יום אני לוקח רכבים ומעצב אותם מחדש ב-Blender עד שהם נראים כאילו יצאו ישר מ-GTA.', en: 'Hi, I’m Almog. Day to day I take cars and redesign them in Blender until they look like they came straight out of GTA.' },
+    { he: 'ריכזתי כאן את הפרויקטים והמודלים שיצרתי עד עכשיו - מוזמנים להציץ.', en: 'I’ve gathered the projects and models I’ve made so far here. Come take a look.' }
+  ],
+
   /* ---------- תמונות הרקע ----------
      מופיעות מאחורי חלון התוכנה, בטריילר ובכל המסגרות בדף.
      להחלפה: לשים תמונה רחבה בתיקייה img/walls ולשנות כאן את השם. */
@@ -94,6 +101,7 @@ window.SITE = {
        wall          רק לצילומי מסך: הרקע שמאחורי החלון (שם מתוך walls למעלה)
        links         כפתורים (לא חובה)
        page          דף משלה, אם יש. אחרת הרשימה בדף הבית מובילה לדף הקטגוריה
+       spin, hero, wire, changes   לדף של רכב: תיקיית הסיבוב (36 תמונות), התמונה הראשית, אותה תמונה כרשת קווים, ורשימת השינויים
        film          true = הטריילר של הקליקר במקום תמונה
        התמונות יכולות להיות שונות לכל שפה: { he: '...', en: '...' } */
   works: [
@@ -114,10 +122,27 @@ window.SITE = {
     { id: 'models', page: 'models/', name: { he: 'תלת־ממד', en: '3D design' }, title: { he: 'עיצוב תלת־ממד', en: '3D design' }, open: true,
       door: { he: 'רכבים שהתאמתי לעולם של GTA, ב-Blender.', en: 'Cars I adapted to the world of GTA, in Blender.' },
       items: [
-        { title: 'Weeny Issi RS',
+        { title: 'Weeny Issi RS', page: 'models/weeny-issi-rs/', spin: 'img/models/mini-spin', hero: 'img/models/mini-turn.webp', wire: 'img/models/mini-wire.webp',
+          changes: [
+            { he: 'סמלים וכיתובים של Weeny, היצרן מהעולם של GTA', en: 'Badges and lettering of Weeny, the maker from the world of GTA' },
+            { he: 'גריל עם פסים עומדים', en: 'A grille with upright fins' },
+            { he: 'חישוקים חדשים עם עשר חישורים', en: 'New ten-spoke wheels' },
+            { he: 'טבעת אור חדשה בפנסים הקדמיים', en: 'A new light ring in the head lamps' },
+            { he: 'פנסים אחוריים חדשים', en: 'New tail lamps' },
+            { he: 'פס צד חדש', en: 'A new side stripe' },
+            { he: 'גרסאות קלות יותר למרחק, כדי שהמשחק ירוץ חלק', en: 'Lighter versions for a distance, so the game runs smoothly' }
+          ],
           text: { he: 'רכב קטן ועצבני בגרסת GTA: סמלים, כיתובים, צמיגים וחלקי מרכב שעוצבו מחדש.', en: 'A small, angry car in a GTA version: redesigned badges, lettering, tyres and body parts.' },
           images: ['img/models/mini-hero.webp', 'img/models/mini-side.webp', 'img/models/mini-rear.webp', 'img/models/mini-open-front.webp', 'img/models/mini-nose.webp', 'img/models/mini-wheel.webp', 'img/models/mini-open-rear.webp'] },
-        { title: 'Karin Landstalker XL',
+        { title: 'Karin Landstalker XL', page: 'models/karin-landstalker-xl/', spin: 'img/models/karin-spin', hero: 'img/models/karin-turn.webp', wire: 'img/models/karin-wire.webp',
+          changes: [
+            { he: 'סמלים וכיתובים של Karin, היצרן מהעולם של GTA', en: 'Badges and lettering of Karin, the maker from the world of GTA' },
+            { he: 'גריל חדש עם פסים דקים', en: 'A new grille with slim bars' },
+            { he: 'פתחי אוויר ושפה חדשים בפגוש הקדמי', en: 'New air intakes and lip in the front bumper' },
+            { he: 'פנסים אחוריים חדשים', en: 'New tail lamps' },
+            { he: 'קשתות גלגלים שמתחברות חלק לגוף הרכב', en: 'Wheel arches that flow into the body' },
+            { he: 'גרסאות קלות יותר למרחק, כדי שהמשחק ירוץ חלק', en: 'Lighter versions for a distance, so the game runs smoothly' }
+          ],
           text: { he: 'רכב שטח גדול עם חזית, פנסים וסמלים חדשים. הדלתות, מכסה המנוע ותא המטען נפתחים.', en: 'A big off-roader with a new front, new lamps and new badges. The doors, bonnet and boot all open.' },
           images: ['img/models/karin-front.webp', 'img/models/karin-side.webp', 'img/models/karin-rear.webp', 'img/models/karin-open-front.webp', 'img/models/karin-arch.webp', 'img/models/karin-open-rear.webp'] }
       ] }

@@ -17,6 +17,7 @@
     const pic = el('span', { className: 'thumb' }, w.wall ? el('img', { src: file(w.images[0]), alt: '', loading: 'lazy' }) : null); pic.style.backgroundImage = w.wall ? behind(w.wall) : `url("${file(w.images[0])}")`;
     return el('li', {}, el('a', { href: link(w.page || c.page + '#' + slug(w)) }, pic, el('b', { textContent: w.title, dir: 'ltr' }), el('span', { className: 'about', textContent: t(w.text) }), el('span', { className: 'kind', textContent: t(c.name) })));
   };
-  onLang(() => { $('#doors').replaceChildren(...S.works.map(door)); $('#list').replaceChildren(...S.works.flatMap(c => c.items.map(w => row(c, w)))); });
+  const about = $('#about');
+  onLang(() => { about.hidden = !S.about; if (S.about) $('#aboutTx').replaceChildren(...S.about.map(p => el('p', { textContent: t(p) }))); $('#doors').replaceChildren(...S.works.map(door)); $('#list').replaceChildren(...S.works.flatMap(c => c.items.map(w => row(c, w)))); });
   start();
 }

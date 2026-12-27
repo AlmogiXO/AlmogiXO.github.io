@@ -70,6 +70,9 @@ window.UI = (() => {
   }
   const zoom = w => t(W.zoom) + t(w.title);
 
+  /* a picture that opens in the viewer */
+  const photo = (w, src) => { const b = el('button', { type: 'button', className: 'photo', onclick: () => open(w, [src]) }, el('img', { src: file(src), alt: '', loading: 'lazy' })); b.setAttribute('aria-label', zoom(w)); return b; };
+
   function start() {
     let l = 'he'; try { l = localStorage.getItem('lang') || (/^(he|iw)/i.test(navigator.language) ? 'he' : 'en'); } catch (e) {}
     setLang(l === 'en' ? 'en' : 'he');
@@ -77,5 +80,5 @@ window.UI = (() => {
     const at = location.hash.length > 1 && document.getElementById(location.hash.slice(1)), jump = () => at.scrollIntoView({ behavior: 'instant' });
     if (at) { jump(); addEventListener('load', jump, { once: true }); }
   }
-  return { S, $, $$, el, t, file, wall, behind, link, slug, isOut, onLang, open, pane, zoom, start, base, here };
+  return { S, $, $$, el, t, file, wall, behind, link, slug, isOut, onLang, open, pane, zoom, photo, start, base, here };
 })();
