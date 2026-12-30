@@ -29,7 +29,7 @@ window.SITE = {
   contactText: { he: 'לשאלות, לרעיונות ולדיווח על באגים, אני בדיסקורד.', en: 'Questions, ideas or bug reports? Reach me on Discord.' },
 
   /* ---------- קצת עליי (בדף הבית) ----------
-     aboutTitle = הכותרת. ב-about כל שורה היא פסקה. למחוק את הרשימה = האזור לא מוצג. */
+     aboutTitle = הכותרת. ב-about כל שורה היא פסקה. */
   aboutTitle: { he: 'עיצוב. דיוק. יצירה.', en: 'Design. Precision. Creation.' },
   about: [
     { he: 'אני עוסק בעיצוב, שינוי והתאמה אישית של מודלים לרכבים בתלת־ממד באמצעות Blender, מתוך תשוקה לעולם הרכב ולעיצוב הדיגיטלי.', en: 'I design, modify and customize 3D car models in Blender, driven by a passion for cars and digital design.' },
@@ -93,7 +93,7 @@ window.SITE = {
   ],
 
   /* ---------- הקטגוריות והעבודות ----------
-     כל קטגוריה היא דלת בדף הבית, שורה בתפריט ותת-אתר משלה (התיקייה page).
+     כל קטגוריה היא עמודה בראש כל דף, ותת-אתר משלה (התיקייה page). more = קישורים נוספים בעמודה.
      הסדר כאן הוא הסדר באתר. הסבר ודוגמאות: "איך מעדכנים את האתר.md"
 
      עבודה:
@@ -102,13 +102,12 @@ window.SITE = {
        images        תמונות. הראשונה גדולה, השאר מתחתיה. לחיצה מגדילה.
        wall          רק לצילומי מסך: הרקע שמאחורי החלון (שם מתוך walls למעלה)
        links         כפתורים (לא חובה)
-       page          דף משלה, אם יש. אחרת הרשימה בדף הבית מובילה לדף הקטגוריה
+       page          דף משלה, אם יש. אחרת הקישור למעלה מוביל לדף הקטגוריה
        spin, hero, wire, changes   לדף של רכב: תיקיית הסיבוב (36 תמונות), התמונה הראשית, אותה תמונה כרשת קווים, ורשימת השינויים
        film          true = הטריילר של הקליקר במקום תמונה
        התמונות יכולות להיות שונות לכל שפה: { he: '...', en: '...' } */
   works: [
-    { id: 'models', page: 'models/', name: { he: 'תלת־ממד', en: '3D design' }, title: { he: 'עיצוב תלת־ממד', en: '3D design' }, open: true,
-      door: { he: 'רכבים שהתאמתי לעולם של GTA, ב-Blender.', en: 'Cars I redesigned in Blender to fit the world of GTA.' },
+    { id: 'models', page: 'models/', name: { he: 'תלת־ממד', en: '3D design' }, title: { he: 'עיצוב תלת־ממד', en: '3D design' },
       items: [
         { title: 'Weeny Issi RS', page: 'models/weeny-issi-rs/', spin: 'img/models/mini-spin', hero: 'img/models/mini-turn.webp', wire: 'img/models/mini-wire.webp',
           changes: [
@@ -136,7 +135,7 @@ window.SITE = {
       ] },
 
     { id: 'software', page: 'software/', name: { he: 'תוכנות', en: 'Software' },
-      door: { he: 'Almog’s Clicker, אוטוקליקר ל-Windows שעשוי מזכוכית.', en: 'Almog’s Clicker, an auto clicker for Windows with a glass look.' },
+      more: [{ label: { he: 'הורדה', en: 'Download' }, url: 'clicker/#download' }],
       items: [
         { title: 'Almog’s Clicker', wide: true, film: true, page: 'clicker/',
           text: { he: 'אוטוקליקר ל-Windows. קובעים קצב, לוחצים על מקש אחד, והוא לוחץ במקומכם.', en: 'An auto clicker for Windows. Set the rate, press one key, and it does the clicking for you.' },

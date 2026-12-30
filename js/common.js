@@ -12,10 +12,10 @@ window.UI = (() => {
   /* every work has its own address inside its category page */
   const slug = w => w.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   const W = {
-    contact: { he: 'צרו קשר', en: 'Contact' }, top: { he: 'חזרה למעלה', en: 'Back to top' }, close: { he: 'סגירה', en: 'Close' }, home: { he: 'לדף הבית', en: 'home page' }, menu: { he: 'תפריט', en: 'Menu' },
-    rights: { he: 'כל הזכויות שמורות', en: 'All rights reserved' }, areas: { he: 'תחומים', en: 'Work' }, projects: { he: 'פרויקטים', en: 'Projects' }, discord: { he: 'דיסקורד', en: 'Discord' }, touch: { he: 'צרו קשר', en: 'Get in touch' }, zoom: { he: 'הגדלה: ', en: 'Enlarge: ' },
+    contact: { he: 'צרו קשר', en: 'Contact' }, top: { he: 'חזרה למעלה', en: 'Back to top' }, close: { he: 'סגירה', en: 'Close' }, home: { he: 'לדף הבית', en: 'home page' },
+    rights: { he: 'כל הזכויות שמורות', en: 'All rights reserved' }, discord: { he: 'דיסקורד', en: 'Discord' }, touch: { he: 'צרו קשר', en: 'Get in touch' }, zoom: { he: 'הגדלה: ', en: 'Enlarge: ' },
     openIt: { he: 'פתיחה בדיסקורד', en: 'Open in Discord' }, copy: { he: 'העתקה', en: 'Copy' }, copied: { he: 'הועתק', en: 'Copied' },
-    dark: { he: 'מעבר למצב כהה', en: 'Switch to dark mode' }, light: { he: 'מעבר למצב בהיר', en: 'Switch to light mode' }
+    dark: { he: 'מצב כהה', en: 'Dark mode' }, light: { he: 'מצב בהיר', en: 'Light mode' }
   };
 
   /* ---------- language ---------- */
@@ -34,13 +34,13 @@ window.UI = (() => {
   /* ---------- light and dark ----------
      Follows the device until the button is pressed, then the choice is kept. theme.js reads it before the page is painted */
   const system = matchMedia('(prefers-color-scheme:dark)'), saved = () => { try { return localStorage.getItem('theme'); } catch (e) {} };
-  const mode = el('button', { id: 'mode', className: 'lang', type: 'button', onclick: () => {
+  const mode = el('button', { id: 'mode', type: 'button', onclick: () => {
     const to = root.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('theme', to); } catch (e) {}
     document.startViewTransition && !matchMedia('(prefers-reduced-motion:reduce)').matches ? document.startViewTransition(() => setTheme(to)) : setTheme(to);
   } });
-  mode.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/><path class="sun" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg>';
+  mode.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/><path class="sun" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg><span></span>';
   function setTheme(v) {
-    root.dataset.theme = v; mode.setAttribute('aria-label', t(v === 'dark' ? W.light : W.dark)); mode.title = mode.getAttribute('aria-label');
+    root.dataset.theme = v; mode.lastChild.textContent = t(v === 'dark' ? W.light : W.dark);
     const m = $('meta[name=theme-color]'); if (m) m.content = getComputedStyle(document.body).backgroundColor;
     dots.paint();
   }
@@ -48,31 +48,41 @@ window.UI = (() => {
   system.addEventListener('change', follow); addEventListener('storage', e => e.key === 'theme' && follow());
 
   /* ---------- header and footer ---------- */
-  const brand = () => el('a', { className: 'brand', href: link(''), 'aria-label': 'Almog, ' + t(W.home) }, 'Almog');
+  /* the top of every page: one column per category in content.js, and the ways to get in touch */
+  const latin = s => /^[\x20-\x7e’]+$/.test(s) ? { lang: 'en', dir: 'ltr' } : {};
+  const row = kid => el('li', {}, kid), item = (label, u) => {
+    const a = el('a', { href: link(u), textContent: t(label), ...latin(t(label)), ...(isOut(u) ? { target: '_blank', rel: 'noopener' } : {}) });
+    if (new URL(a.href).href.replace(/index\.html$/, '') === location.href.split('#')[0].replace(/index\.html$/, '')) a.setAttribute('aria-current', 'page');
+    return a;
+  };
+  const copyItem = c => {
+    const b = el('button', { type: 'button', className: 'copy', textContent: c.copy, ...latin(c.copy) }); let timer;
+    b.setAttribute('aria-label', `${t(W.copy)}: ${t(c.label)}, ${c.copy}`); b.title = t(W.copy) + ': ' + t(c.label);
+    b.onclick = async () => { await copyText(c.copy); b.focus(); b.textContent = t(W.copied); clearTimeout(timer); timer = setTimeout(() => b.textContent = c.copy, 1600); };
+    return b;
+  };
   function drawBar() {
-    const nav = el('nav', { 'aria-label': t(W.menu) }, S.works.map(c => { const a = el('a', { href: link(c.page), textContent: t(c.name) }); if (c.id === here) a.setAttribute('aria-current', 'page'); return a; }), S.contact.length ? el('a', { href: '#contact', textContent: t(W.contact) }) : null);
-    const p = S.profile, other = lang === 'he' ? 'en' : 'he', had = document.activeElement && document.activeElement.id === 'lang';
-    const b = el('button', { id: 'lang', className: 'lang', type: 'button', lang: other, textContent: other === 'en' ? 'English' : 'עברית', onclick: () => setLang(other) });
-    $('#bar').replaceChildren(...[brand(), nav, p && p.url ? el('a', { className: 'ext', id: 'profile', href: p.url, target: '_blank', rel: 'noopener', textContent: p.label }) : null, mode, b].filter(Boolean)); follow();
-    if (had) b.focus();
+    const p = S.profile, other = lang === 'he' ? 'en' : 'he', had = document.activeElement && document.activeElement.id;
+    const b = el('button', { id: 'lang', type: 'button', lang: other, textContent: other === 'en' ? 'English' : 'עברית', onclick: () => setLang(other) });
+    const col = (title, u, kids) => el('nav', { 'aria-label': t(title) }, el('p', {}, u ? item(title, u) : t(title)), el('ul', {}, kids.map(row)));
+    const ways = [...S.contact.filter(c => c.url).map(c => item(/discord\.com/.test(c.url) ? W.discord : c.label, c.url)), p && p.url ? item(p.label, p.url) : null, ...S.contact.filter(c => c.copy).map(copyItem)].filter(Boolean);
+    const touch = ways.length ? col(W.contact, '', ways) : null; if (touch && !$('#contact')) touch.id = 'contact';
+    $('#bar').replaceChildren(...[
+      el('div', { className: 'who' }, el('a', { className: 'brand', href: link(''), 'aria-label': 'Almog, ' + t(W.home), lang: 'en' }, 'Almog'), el('p', {}, el('span', { textContent: `© ${new Date().getFullYear()}`, dir: 'ltr' })), el('div', { className: 'set' }, b, mode)),
+      ...S.works.map(c => col(c.title || c.name, c.page, [...c.items.map(w => item(w.title, w.page || c.page + '#' + slug(w))), ...(c.more || []).map(l => item(l.label, l.url))])), touch].filter(Boolean));
+    follow(); if (had === 'lang') b.focus(); if (had === 'mode') mode.focus();
   }
-  /* the footer: links from content.js above, the name in dots below (footer.js) */
-  const foot = $('#foot'), dots = window.halftone(foot, 'ALMOG'), footTop = el('div', { className: 'foot-top' }), up = el('a', { href: '#top' });
-  foot.append(dots.canvas, footTop, el('div', { className: 'foot-up' }, up));
-  function drawFoot() {
-    const p = S.profile, col = (title, links) => links.length ? el('nav', { 'aria-label': t(title) }, el('h3', { textContent: t(title) }), el('ul', {}, links.map(([label, u]) => el('li', {}, el('a', { href: link(u), textContent: t(label), ...(isOut(u) ? { target: '_blank', rel: 'noopener' } : {}) }))))) : null;
-    const out = S.contact.filter(c => c.url).map(c => [/discord\.com/.test(c.url) ? W.discord : c.label, c.url]); if (p && p.url) out.push([p.label, p.url]);
-    footTop.replaceChildren(...[el('div', { className: 'foot-me' }, el('strong', { textContent: 'Almog' }), el('p', {}, t(W.rights) + ' ', el('span', { dir: 'ltr', textContent: `© ${new Date().getFullYear()}` }))),
-      col(W.areas, S.works.map(c => [c.title || c.name, c.page])), col(W.projects, S.works.flatMap(c => c.items.map(w => [w.title, w.page || c.page + '#' + slug(w)]))), col(W.contact, out)].filter(Boolean));
-    up.textContent = t(W.top);
-  }
+  /* the name in dots (footer.js), with the copyright line and the way back up above it */
+  const foot = $('#foot'), dots = window.halftone(foot, 'ALMOG'), rights = el('p', {}), up = el('a', { href: '#top' });
+  foot.append(dots.canvas, rights, up);
+  function drawFoot() { rights.replaceChildren(t(W.rights) + ' ', el('span', { dir: 'ltr', textContent: `© Almog ${new Date().getFullYear()}` })); up.textContent = t(W.top); }
 
   /* ---------- contact ---------- */
   async function copyText(v) {
     try { await navigator.clipboard.writeText(v); } catch (e) { const i = el('textarea', { value: v, readOnly: true }); i.style.cssText = 'position:fixed;opacity:0'; document.body.append(i); i.select(); document.execCommand('copy'); i.remove(); }
   }
   function drawContact() {
-    const box = $('#contact'); box.hidden = !S.contact.length;
+    const box = $('#contact.wrap'); if (!box) return; box.hidden = !S.contact.length;
     const status = el('p', { className: 'sr', role: 'status' });
     box.replaceChildren(el('div', { className: 'ct-tx' }, el('h2', { textContent: t(W.touch) }), el('p', { textContent: t(S.contactText) })), el('div', { className: 'ct' }, S.contact.map(c => {
       let b;
