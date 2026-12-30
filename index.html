@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl" data-base="" data-page="" data-en-title="Almog, portfolio">
+<html lang="he" dir="rtl" data-base="" data-page="" data-en-title="Almog | Portfolio">
 <head>
 <meta charset="utf-8">
 <!-- אבטחה: הדפדפן טוען קוד, עיצוב, תמונות וגופנים רק מהאתר עצמו -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Almog, תיק עבודות</title>
-<meta name="claude:search" content="Bilingual Hebrew and English portfolio of Almog. The home page has two doors, software and 3D design, each opening its own sub-site, and a list of every work.">
+<meta name="claude:search" content="Bilingual Hebrew and English portfolio of Almog. The home page has two doors, 3D design and software, each opening its own sub-site, and a list of every work.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="תוכנות ל-Windows ועיצוב רכבים בתלת־ממד.">
+<meta name="description" content="עיצוב רכבים בתלת־ממד ותוכנות ל-Windows.">
 <meta name="theme-color" content="#f3f4f6">
 <!-- תצוגה בשיתוף (דיסקורד, וואטסאפ). אם הכתובת של האתר משתנה, לעדכן אותה בשתי השורות og:url ו-og:image -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Almog, תיק עבודות">
-<meta property="og:description" content="תוכנות ל-Windows ועיצוב רכבים בתלת־ממד.">
+<meta property="og:description" content="עיצוב רכבים בתלת־ממד ותוכנות ל-Windows.">
 <meta property="og:url" content="https://almogixo.github.io/">
 <meta property="og:image" content="https://almogixo.github.io/img/share-home.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,6 +21,7 @@
 <link rel="icon" href="img/almog.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/plex-hebrew-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/plex-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body id="top" class="home">
@@ -30,26 +31,27 @@
 <main>
 <div class="intro">
   <h1 data-en="My work">העבודות שלי</h1>
-  <p data-en="Windows software and 3D car design.">תוכנות ל-Windows ועיצוב רכבים בתלת־ממד.</p>
+  <p data-en="3D car design and Windows software.">עיצוב רכבים בתלת־ממד ותוכנות ל-Windows.</p>
 </div>
 <div class="doors" id="doors"></div>
 
 <section class="wrap index">
-  <h2 data-en="All work">כל העבודות</h2>
+  <h2 data-en="All projects">כל העבודות</h2>
   <ul id="list"></ul>
 </section>
 
 <section class="wrap faq me" id="about">
-  <h2 data-en="About me">קצת עליי</h2>
+  <h2 id="aboutH"></h2>
   <div id="aboutTx"></div>
 </section>
 
 <section class="wrap faq" id="contact"></section>
 </main>
 
-<footer class="wrap" id="foot"></footer>
+<footer class="foot" id="foot"></footer>
 
 <script src="js/content.js"></script>
+<script src="js/footer.js"></script>
 <script src="js/common.js"></script>
 <script src="js/home.js"></script>
 </body>

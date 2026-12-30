@@ -3,9 +3,9 @@
   const { S, $, el, t, file, link, slug, onLang, photo, start } = window.UI;
   const cat = S.works.find(c => c.id === window.UI.here), i = cat.items.findIndex(w => slug(w) === document.documentElement.dataset.work), w = cat.items[i], next = cat.items[(i + 1) % cat.items.length];
   const W = {
-    spin: { he: 'סיבוב הרכב', en: 'Turn the car' }, hint: { he: 'גררו לסיבוב', en: 'Drag to turn' }, deg: { he: 'מעלות', en: 'degrees' },
-    made: { he: 'מה שיניתי', en: 'What I changed' }, under: { he: 'מתחת לצבע', en: 'Under the paint' }, underTx: { he: 'הזיזו את הקו: מצד אחד המודל מ-Blender כרשת קווים, ומהצד השני הרכב הגמור.', en: 'Move the line: the Blender model as a wireframe on one side, the finished car on the other.' },
-    mix: { he: 'מעבר בין רשת הקווים לרכב הגמור', en: 'Between the wireframe and the finished car' }, more: { he: 'מקרוב', en: 'Up close' }, next: { he: 'הרכב הבא', en: 'Next car' }
+    spin: { he: 'סיבוב הרכב', en: 'Rotate the car' }, hint: { he: 'גררו לסיבוב', en: 'Drag to rotate' }, deg: { he: 'מעלות', en: 'degrees' },
+    made: { he: 'מה שיניתי', en: 'What I changed' }, under: { he: 'מתחת לצבע', en: 'Under the paint' }, underTx: { he: 'הזיזו את הקו: מצד אחד המודל מ-Blender כרשת קווים, ומהצד השני הרכב הגמור.', en: 'Move the line to compare the wireframe of the Blender model with the finished car.' },
+    mix: { he: 'מעבר בין רשת הקווים לרכב הגמור', en: 'Compare the wireframe with the finished car' }, more: { he: 'מקרוב', en: 'Up close' }, next: { he: 'הרכב הבא', en: 'Next car' }
   };
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 

@@ -18,6 +18,6 @@
     return el('li', {}, el('a', { href: link(w.page || c.page + '#' + slug(w)) }, pic, el('b', { textContent: w.title, dir: 'ltr' }), el('span', { className: 'about', textContent: t(w.text) }), el('span', { className: 'kind', textContent: t(c.name) })));
   };
   const about = $('#about');
-  onLang(() => { about.hidden = !S.about; if (S.about) $('#aboutTx').replaceChildren(...S.about.map(p => el('p', { textContent: t(p) }))); $('#doors').replaceChildren(...S.works.map(door)); $('#list').replaceChildren(...S.works.flatMap(c => c.items.map(w => row(c, w)))); });
+  onLang(() => { about.hidden = !S.about; $('#aboutH').textContent = t(S.aboutTitle); if (S.about) $('#aboutTx').replaceChildren(...S.about.map(p => el('p', { textContent: t(p) }))); $('#doors').replaceChildren(...S.works.map(door)); $('#list').replaceChildren(...S.works.flatMap(c => c.items.map(w => row(c, w)))); });
   start();
 }

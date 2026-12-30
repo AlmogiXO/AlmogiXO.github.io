@@ -91,7 +91,7 @@ window.trailerIn = function (root) {
   const W = {
     play: { he: 'הפעלת הטריילר', en: 'Play the trailer' }, pause: { he: 'השהיית הטריילר', en: 'Pause the trailer' },
     about: { he: 'הדגמה: סמן העכבר בוחר את הערכה Liquid Glass, החלון הופך לזכוכית שקופה, והרקעים מתחלפים מאחוריו', en: 'Demo: the cursor picks the Liquid Glass theme, the window turns into clear glass, and the wallpapers change behind it' },
-    chapters: [{ he: 'מחפשים ערכה', en: 'Find a theme' }, { he: 'החלון הופך לזכוכית', en: 'It turns to glass' }, { he: 'כל רקע נראה דרכו', en: 'Any wallpaper behind it' }, { he: 'לוחצים START', en: 'Press START' }]
+    chapters: [{ he: 'מחפשים ערכה', en: 'Find a theme' }, { he: 'החלון הופך לזכוכית', en: 'Watch it turn to glass' }, { he: 'כל רקע נראה דרכו', en: 'See any wallpaper through it' }, { he: 'לוחצים START', en: 'Press START' }]
   };
   root.innerHTML = `<div class="monitor"><div class="screen" dir="ltr" role="img"><div class="cam">
       <div class="walls"></div><div class="twin"><canvas></canvas></div>

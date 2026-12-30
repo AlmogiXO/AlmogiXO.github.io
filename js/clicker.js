@@ -2,9 +2,9 @@
 {
   const { S, $, $$, el, t, wall, behind, file, base, onLang, open, pane, zoom, start } = window.UI;
   const W = {
-    soon: { he: 'ההורדה תיפתח בקרוב', en: 'Download opens soon' }, get: { he: 'הורדה ל-Windows', en: 'Download for Windows' },
-    go: { he: 'קדימה, תמשיכו ללחוץ…', en: 'Go, keep clicking…' }, auto: { he: 'הקליקר לוחץ. שימו לב לרווחים.', en: 'The clicker is running. Watch the spacing.' },
-    you: { he: n => `${n} לחיצות בחמש שניות. עכשיו תנו לקליקר לנסות.`, en: n => `${n} clicks in five seconds. Now let the clicker try.` },
+    soon: { he: 'ההורדה תיפתח בקרוב', en: 'Download coming soon' }, get: { he: 'הורדה ל-Windows', en: 'Download for Windows' },
+    go: { he: 'קדימה, תמשיכו ללחוץ…', en: 'Go! Keep clicking…' }, auto: { he: 'הקליקר לוחץ. שימו לב לרווחים.', en: 'The clicker is running. Notice how evenly spaced the marks are.' },
+    you: { he: n => `${n === 1 ? 'לחיצה אחת' : n + ' לחיצות'} בחמש שניות. עכשיו תנו לקליקר לנסות.`, en: n => `${n} click${n === 1 ? '' : 's'} in five seconds. Now let the clicker try.` },
     app: { he: '125 לחיצות בחמש שניות, אחת בכל 40 אלפיות שנייה. את הקצב קובעים אתם.', en: '125 clicks in five seconds, one every 40 milliseconds. You choose the rate.' },
     wall: { he: 'רקע ', en: 'Wallpaper ' }
   };
