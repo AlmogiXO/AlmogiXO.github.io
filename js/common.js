@@ -55,17 +55,28 @@ window.UI = (() => {
     if (new URL(a.href).href.replace(/index\.html$/, '') === location.href.split('#')[0].replace(/index\.html$/, '')) a.setAttribute('aria-current', 'page');
     return a;
   };
-  const copyItem = c => {
-    const b = el('button', { type: 'button', className: 'copy', textContent: c.copy, ...latin(c.copy) }); let timer;
-    b.setAttribute('aria-label', `${t(W.copy)}: ${t(c.label)}, ${c.copy}`); b.title = t(W.copy) + ': ' + t(c.label);
-    b.onclick = async () => { await copyText(c.copy); b.focus(); b.textContent = t(W.copied); clearTimeout(timer); timer = setTimeout(() => b.textContent = c.copy, 1600); };
-    return b;
+  /* everything about Discord behind one button: the profile link, and the name and ID to copy */
+  const ask = () => {
+    const ways = S.contact.map(c => {
+      if (c.url) return el('a', { href: c.url, target: '_blank', rel: 'noopener', textContent: t(W.openIt) });
+      const v = el('b', { textContent: c.copy, dir: 'ltr' }), b = el('button', { type: 'button', className: 'copy' }, el('span', { textContent: t(c.label) }), v); let timer;
+      b.setAttribute('aria-label', `${t(W.copy)}: ${t(c.label)}, ${c.copy}`); b.title = t(W.copy);
+      b.onclick = async () => { await copyText(c.copy); b.focus(); v.textContent = t(W.copied); v.removeAttribute('dir'); clearTimeout(timer); timer = setTimeout(() => { v.textContent = c.copy; v.dir = 'ltr'; }, 1600); };
+      return b;
+    });
+    const list = el('div', { id: 'ask', hidden: true }, ways), b = el('button', { id: 'askB', type: 'button', textContent: t(W.discord), onclick: () => showAsk(list.hidden) });
+    b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'ask');
+    return el('div', { className: 'ask' }, b, list);
   };
+  function showAsk(on) { const l = $('#ask'); if (!l) return; l.hidden = !on; $('#askB').setAttribute('aria-expanded', on); }
+  addEventListener('click', e => e.target.closest && !e.target.closest('.ask') && showAsk(false));
+  addEventListener('focusin', e => !e.target.closest('.ask') && showAsk(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && $('#ask') && !$('#ask').hidden) { showAsk(false); $('#askB').focus(); } });
   function drawBar() {
     const p = S.profile, other = lang === 'he' ? 'en' : 'he', had = document.activeElement && document.activeElement.id;
     const b = el('button', { id: 'lang', type: 'button', lang: other, textContent: other === 'en' ? 'English' : 'עברית', onclick: () => setLang(other) });
     const col = (title, u, kids) => el('nav', { 'aria-label': t(title) }, el('p', {}, u ? item(title, u) : t(title)), el('ul', {}, kids.map(row)));
-    const ways = [...S.contact.filter(c => c.url).map(c => item(/discord\.com/.test(c.url) ? W.discord : c.label, c.url)), p && p.url ? item(p.label, p.url) : null, ...S.contact.filter(c => c.copy).map(copyItem)].filter(Boolean);
+    const ways = [S.contact.length ? ask() : null, p && p.url ? item(p.label, p.url) : null].filter(Boolean);
     const touch = ways.length ? col(W.contact, '', ways) : null; if (touch && !$('#contact')) touch.id = 'contact';
     $('#bar').replaceChildren(...[
       el('div', { className: 'who' }, el('a', { className: 'brand', href: link(''), 'aria-label': 'Almog, ' + t(W.home), lang: 'en' }, 'Almog'), el('p', {}, el('span', { textContent: `© ${new Date().getFullYear()}`, dir: 'ltr' })), el('div', { className: 'set' }, b, mode)),

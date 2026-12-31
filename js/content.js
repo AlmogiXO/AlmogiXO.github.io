@@ -107,7 +107,7 @@ window.SITE = {
        film          true = הטריילר של הקליקר במקום תמונה
        התמונות יכולות להיות שונות לכל שפה: { he: '...', en: '...' } */
   works: [
-    { id: 'models', page: 'models/', name: { he: 'תלת־ממד', en: '3D design' }, title: { he: 'עיצוב תלת־ממד', en: '3D design' },
+    { id: 'models', page: 'models/', name: { he: 'מודלים', en: 'Models' }, title: { he: 'מודלים', en: 'Models' },
       items: [
         { title: 'Weeny Issi RS', page: 'models/weeny-issi-rs/', spin: 'img/models/mini-spin', hero: 'img/models/mini-turn.webp', wire: 'img/models/mini-wire.webp',
           changes: [
