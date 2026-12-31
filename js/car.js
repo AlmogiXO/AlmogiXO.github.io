@@ -65,7 +65,7 @@
     $('#made').replaceChildren(el('h2', { textContent: t(W.made) }), el('ul', {}, w.changes.map(c => el('li', { textContent: t(c) }))));
     $('#under').replaceChildren(el('h2', { textContent: t(W.under) }), el('p', { textContent: t(W.underTx) }));
     $('#close').replaceChildren(el('h2', { textContent: t(W.more) }), el('div', { className: 'strip' }, w.images.slice(1).map(s => photo(w, s))));
-    const pic = el('span', { className: 'thumb' }); pic.style.backgroundImage = `url("${file(next.images[0])}")`;
+    const pic = el('span', { className: 'thumb' }); pic.style.backgroundImage = `url("${file(next.card || next.images[0])}")`;
     $('#next').replaceChildren(el('a', { href: link(next.page) }, pic, el('span', { className: 'nx' }, el('span', { textContent: t(W.next) }), el('b', { textContent: next.title, dir: 'ltr' }))));
   });
   start();

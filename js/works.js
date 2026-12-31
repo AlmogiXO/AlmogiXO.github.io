@@ -11,7 +11,7 @@
 
   /* a photo with its name on it. With a page of its own it leads there, without one the other photos are below */
   const more = { he: 'לסיבוב הרכב ולפרטים', en: 'Rotate the car and see the details' };
-  const photoWork = w => w.page ? el('section', { className: 'work ph' }, el('a', { className: 'stage', href: link(w.page) }, el('span', { className: 'photo' }, el('img', { src: file(w.hero || w.images[0]), alt: '' })), el('div', { className: 'tx' }, el('h2', { textContent: t(w.title) }), el('div', {}, el('p', { textContent: t(w.text) }), el('span', { className: 'go', textContent: t(more) }))))) :
+  const photoWork = w => w.page ? el('section', { className: 'work ph' }, el('a', { className: 'stage', href: link(w.page) }, el('span', { className: 'photo' }, el('img', { src: file(w.card || w.hero || w.images[0]), alt: '' })), el('div', { className: 'tx' }, el('h2', { textContent: t(w.title) }), el('div', {}, el('p', { textContent: t(w.text) }), el('span', { className: 'go', textContent: t(more) }))))) :
     el('section', { className: 'work ph' }, el('div', { className: 'stage' }, photo(w, w.images[0]), words(w, 'h2')), w.images.length > 1 ? el('div', { className: 'strip' }, w.images.slice(1).map(s => photo(w, s))) : null);
   /* a screenshot in a window, on a wallpaper */
   const uiWork = w => el('section', { className: 'work ui' + (w.wide ? ' wide' : '') }, framed(w, w.images.slice(0, 1), w.images), words(w, 'h2'));

@@ -104,12 +104,13 @@ window.SITE = {
        links         כפתורים (לא חובה)
        page          דף משלה, אם יש. אחרת הקישור למעלה מוביל לדף הקטגוריה
        spin, hero, wire, changes   לדף של רכב: תיקיית הסיבוב (36 תמונות), התמונה הראשית, אותה תמונה כרשת קווים, ורשימת השינויים
+       card          אותה תמונה לדף הקטגוריה, עם החתימה למעלה (למטה יש שם טקסט)
        film          true = הטריילר של הקליקר במקום תמונה
        התמונות יכולות להיות שונות לכל שפה: { he: '...', en: '...' } */
   works: [
     { id: 'models', page: 'models/', name: { he: 'מודלים', en: 'Models' }, title: { he: 'מודלים', en: 'Models' },
       items: [
-        { title: 'Weeny Issi RS', page: 'models/weeny-issi-rs/', spin: 'img/models/mini-spin', hero: 'img/models/mini-turn.webp', wire: 'img/models/mini-wire.webp',
+        { title: 'Weeny Issi RS', page: 'models/weeny-issi-rs/', spin: 'img/models/mini-spin', hero: 'img/models/mini-turn.webp', card: 'img/models/mini-card.webp', wire: 'img/models/mini-wire.webp',
           changes: [
             { he: 'סמלים וכיתובים של Weeny, היצרן מהעולם של GTA', en: 'Badges and lettering from Weeny, a car brand in the world of GTA' },
             { he: 'גריל עם פסים עומדים', en: 'A grille with vertical slats' },
@@ -121,7 +122,7 @@ window.SITE = {
           ],
           text: { he: 'רכב קומפקטי שעוצב ושודרג בהתאמה אישית עבור GTA, כולל שינויים בעיצוב החיצוני, צבעים, כיתובים וחלקים ייחודיים. המודל קל יותר ורץ חלק במשחק.', en: 'A compact car, redesigned and custom-upgraded for GTA, with a new exterior design, colors, lettering and unique parts. The model is lighter and runs smoothly in the game.' },
           images: ['img/models/mini-hero.webp', 'img/models/mini-side.webp', 'img/models/mini-rear.webp', 'img/models/mini-open-front.webp', 'img/models/mini-nose.webp', 'img/models/mini-wheel.webp', 'img/models/mini-open-rear.webp'] },
-        { title: 'Karin Landstalker XL', page: 'models/karin-landstalker-xl/', spin: 'img/models/karin-spin', hero: 'img/models/karin-turn.webp', wire: 'img/models/karin-wire.webp',
+        { title: 'Karin Landstalker XL', page: 'models/karin-landstalker-xl/', spin: 'img/models/karin-spin', hero: 'img/models/karin-turn.webp', card: 'img/models/karin-card.webp', wire: 'img/models/karin-wire.webp',
           changes: [
             { he: 'סמלים וכיתובים של Karin, היצרן מהעולם של GTA', en: 'Badges and lettering from Karin, a car brand in the world of GTA' },
             { he: 'גריל חדש עם פסים דקים', en: 'A new grille with slim bars' },
